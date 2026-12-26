@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Secret Santa | Floating UI</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #16161a; }
+    button,video { display: block; width: 100%; height: 100%; background: none; padding: 0; border: 0; cursor: pointer }
+    button { position: fixed; inset: 0 }
+    button:focus-visible { outline: 2px solid #ffdfa3; outline-offset: -3px }
+    video { object-fit: contain; }
+  </style>
+</head>
+<body>
+  <button type="button" aria-label="Play Secret Santa" aria-keyshortcuts="Space Enter">
+    <video muted playsinline loop preload="auto" src="./secret-santa-loop.mp4?v=floating11" poster="./secret-santa-cover.jpg?v=floating11" aria-label="A gold seal opens a Secret Santa invitation and reveals Ruslan's wishlist"></video>
+  </button>
+  <script>
+    const button = document.querySelector('button')
+    const video = document.querySelector('video')
+    const play = () => video.play().catch(() => { video.controls = true })
+    const toggle = () => video.paused ? play() : video.pause()
+    video.onplay = () => button.setAttribute('aria-label', 'Pause Secret Santa')
+    video.onpause = () => button.setAttribute('aria-label', 'Play Secret Santa')
+    button.onclick = event => { if (!video.controls) toggle() }
+    document.addEventListener('keydown', event => {
+      if (event.code === 'Space' && !event.repeat) { event.preventDefault(); toggle() }
+    })
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play()
+  </script>
+</body>
+</html>
